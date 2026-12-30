@@ -73,7 +73,7 @@ def update_history():
     this_week = week_start(dt.date.today())
     days, models = scan_logs()
     for day, total in days.items():
-        if day < this_week.isoformat():
+        if day <= dt.date.today().isoformat():
             history[day] = max(history.get(day, 0), total)
     last_week = (this_week - dt.timedelta(weeks=1)).isoformat()
     model = top_model(models.get(last_week, {}))
@@ -93,7 +93,7 @@ def fmt(millions):
 # Draws the graph and facts as one SVG card.
 def render(history, facts, c):
     first = dt.date.fromisoformat(min(history))
-    last = week_start(dt.date.today()) - dt.timedelta(days=1)
+    last = dt.date.today()
     days = [first + dt.timedelta(days=i) for i in range((last - first).days + 1)]
     totals = list(accumulate(history.get(d.isoformat(), 0) / 1e6 for d in days))
 
